@@ -11,7 +11,7 @@ define('BASE_URL', '');
 date_default_timezone_set('Asia/Jakarta');
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
-
+ 
 if (session_status() === PHP_SESSION_NONE) session_start();
 
 function getDB(): PDO {
@@ -69,7 +69,7 @@ function jsonRes(bool $ok, string $msg, array $extra=[]): void {
     echo json_encode(array_merge(['success'=>$ok,'message'=>$msg], $extra));
     exit;
 }
-
+    
 function isAdmin(): bool { return !empty($_SESSION['admin_id']); }
 function isDosen(): bool { return !empty($_SESSION['dosen_id']); }
 
